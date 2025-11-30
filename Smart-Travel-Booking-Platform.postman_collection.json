@@ -1,0 +1,511 @@
+{
+  "info": {
+    "name": "Smart Travel Booking Platform - ITS 4243",
+    "_postman_id": "smart-travel-booking-platform",
+    "description": "Complete API collection for Smart Travel Booking Platform microservices demonstrating Feign Client, WebClient, and REST API communication patterns",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. User Service (Port 8081)",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"SecurePass123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"phoneNumber\": \"+94771234567\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "users"]
+            },
+            "description": "Creates a new user in the system"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "users", "1"]
+            },
+            "description": "Retrieves user details by ID"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Flight Service (Port 8082)",
+      "item": [
+        {
+          "name": "Create Flight",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flightNumber\": \"UL455\",\n  \"airline\": \"SriLankan Airlines\",\n  \"origin\": \"Colombo (CMB)\",\n  \"destination\": \"Dubai (DXB)\",\n  \"departureTime\": \"2025-12-20T10:00:00\",\n  \"arrivalTime\": \"2025-12-20T13:30:00\",\n  \"price\": 45000.00,\n  \"totalSeats\": 180,\n  \"availableSeats\": 180,\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/flights",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "flights"]
+            },
+            "description": "Creates a new flight"
+          }
+        },
+        {
+          "name": "Get Flight by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/flights/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "flights", "1"]
+            },
+            "description": "Get flight details - Check availableSeats after booking"
+          }
+        },
+        {
+          "name": "Search Flights",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/flights/search?origin=Colombo (CMB)&destination=Dubai (DXB)&startDate=2025-12-20T00:00:00&endDate=2025-12-21T23:59:59&requiredSeats=2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "flights", "search"],
+              "query": [
+                {
+                  "key": "origin",
+                  "value": "Colombo (CMB)"
+                },
+                {
+                  "key": "destination",
+                  "value": "Dubai (DXB)"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2025-12-20T00:00:00"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2025-12-21T23:59:59"
+                },
+                {
+                  "key": "requiredSeats",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Hotel Service (Port 8083)",
+      "item": [
+        {
+          "name": "Create Hotel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cinnamon Grand Colombo\",\n  \"address\": \"77 Galle Road, Colombo 03\",\n  \"city\": \"Colombo\",\n  \"country\": \"Sri Lanka\",\n  \"rating\": 5.0,\n  \"description\": \"Luxury 5-star hotel in the heart of Colombo\",\n  \"amenities\": \"WiFi, Swimming Pool, Spa, Fitness Center, Restaurant\",\n  \"pricePerNight\": 15000.00,\n  \"totalRooms\": 100,\n  \"availableRooms\": 100,\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/hotels",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["api", "hotels"]
+            },
+            "description": "Creates a new hotel"
+          }
+        },
+        {
+          "name": "Get Hotel by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/hotels/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["api", "hotels", "1"]
+            },
+            "description": "Get hotel details - Check availableRooms after booking"
+          }
+        },
+        {
+          "name": "Search Hotels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/hotels/search?city=Colombo&maxPrice=20000&requiredRooms=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["api", "hotels", "search"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Colombo"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "20000"
+                },
+                {
+                  "key": "requiredRooms",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Booking Service (Port 8084) - MAIN ORCHESTRATOR",
+      "item": [
+        {
+          "name": "Create Complete Booking ⭐ MAIN TEST",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"flightId\": 1,\n  \"hotelId\": 1,\n  \"numberOfPassengers\": 2,\n  \"numberOfRooms\": 1,\n  \"checkInDate\": \"2025-12-20\",\n  \"checkOutDate\": \"2025-12-24\",\n  \"specialRequests\": \"Late check-in required, vegetarian meals\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8084/api/bookings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "bookings"]
+            },
+            "description": "Creates complete booking - Demonstrates:\n1. WebClient to User Service (validation)\n2. Feign Client to Flight Service (booking)\n3. Feign Client to Hotel Service (booking)\n4. WebClient to Notification Service (confirmation)"
+          }
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/bookings/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "bookings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by Reference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/bookings/reference/BK-1701338412345",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "bookings", "reference", "BK-1701338412345"]
+            },
+            "description": "Use actual booking reference from Create Booking response"
+          }
+        },
+        {
+          "name": "Get User Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/bookings/user/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "bookings", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/api/bookings/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["api", "bookings", "1"]
+            },
+            "description": "Cancels booking - Releases flight seats and hotel rooms"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Payment Service (Port 8085)",
+      "item": [
+        {
+          "name": "Process Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"userId\": 1,\n  \"amount\": 150000.00,\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"cardNumber\": \"4111111111111111\",\n  \"cardHolderName\": \"John Doe\",\n  \"expiryMonth\": \"12\",\n  \"expiryYear\": \"2026\",\n  \"cvv\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8085/api/payments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8085",
+              "path": ["api", "payments"]
+            },
+            "description": "Process payment - Uses WebClient to call Booking Service"
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/api/payments/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8085",
+              "path": ["api", "payments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/api/payments/booking/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8085",
+              "path": ["api", "payments", "booking", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notification Service (Port 8086)",
+      "item": [
+        {
+          "name": "Send Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"userEmail\": \"john.doe@example.com\",\n  \"type\": \"BOOKING_CONFIRMATION\",\n  \"subject\": \"Booking Confirmed\",\n  \"message\": \"Your travel booking has been confirmed successfully\",\n  \"bookingReference\": \"BK-1701338412345\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/notifications",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8086",
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Get User Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/notifications/user/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8086",
+              "path": ["api", "notifications", "user", "1"]
+            },
+            "description": "Verify booking confirmation notification was sent"
+          }
+        },
+        {
+          "name": "Get Notification by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/notifications/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8086",
+              "path": ["api", "notifications", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Checks",
+      "item": [
+        {
+          "name": "User Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Flight Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Hotel Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8083",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Booking Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8084/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8084",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Payment Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8085/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8085",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Notification Service Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/actuator/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8086",
+              "path": ["actuator", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
